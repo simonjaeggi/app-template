@@ -9,7 +9,9 @@ Read README.md first: layout, how to add a feature, scripts.
   pages) are not. Only breaking changes get a new version. After changing v1: `pnpm openapi:export`, commit the spec.
 - **Layers.** Routes stay thin (validate → service → answer). Business logic and Drizzle queries live in `service.ts`;
   pure logic in `logic.ts` with a test. Routes never build SQL; services never know about HTTP.
-- **Errors** answer `{ error, issues? }` (see `src/server/lib/router.ts`); `error` is a sentence people read.
+- **Errors** answer `{ error, issues? }` (`ErrorSchema` and `errorResponse` from `@bottomstearablesesameremover/api-kit`);
+  `error` is a sentence people read. Route helpers (`jsonBody`, `jsonContent`, `idParams`, `line`, `day`, `rateLimit`, …)
+  come from api-kit too: use them before writing your own.
 - **Database.** Change `src/server/db/schema.ts`, then `pnpm db:generate`; commit the migration. Never edit an applied one.
   Removable content gets `deletedAt` (soft delete).
 - **Client.** Data through TanStack Query with the typed `api` client (`src/client/lib/api.ts`); no raw `fetch` to our

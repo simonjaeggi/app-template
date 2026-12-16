@@ -11,8 +11,10 @@ const env = readEnv();
 const app = createApp(await openDb(env));
 
 if (env.NODE_ENV === "production") {
+  const index = serveStatic({ path: "./dist/client/index.html" });
   app.use("/*", serveStatic({ root: "./dist/client" }));
-  app.get("*", serveStatic({ path: "./dist/client/index.html" })); // client-side routes
+  // Client-side routes get index.html; /api paths don't, so an unknown one stays a JSON 404.
+  app.get("*", (c, next) => (c.req.path.startsWith("/api/") ? next() : index(c, next)));
 }
 
 serve({ fetch: app.fetch, port: env.PORT }, (info) => {

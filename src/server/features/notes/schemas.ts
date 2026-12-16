@@ -1,3 +1,4 @@
+import { idParams } from "@bottomstearablesesameremover/api-kit";
 import { z } from "@hono/zod-openapi";
 import { normaliseBody, normaliseTitle } from "./logic.ts";
 
@@ -29,14 +30,7 @@ export const NoteCreateSchema = z
   })
   .openapi("NoteCreate");
 
-export const NoteIdParams = z.object({
-  id: z.coerce
-    .number({ error: "No such note." })
-    .int("No such note.")
-    .positive("No such note.")
-    .max(2 ** 31 - 1, "No such note.")
-    .openapi({ param: { name: "id", in: "path" }, example: 1 }),
-});
+export const NoteIdParams = idParams("id", "No such note.");
 
 export type Note = z.infer<typeof NoteSchema>;
 export type NoteCreate = z.infer<typeof NoteCreateSchema>;

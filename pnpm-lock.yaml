@@ -185,6 +185,9 @@ importers:
 
   .:
     dependencies:
+      '@bottomstearablesesameremover/api-kit':
+        specifier: ^0.1.0
+        version: 0.1.0(@hono/zod-openapi@1.6.4(hono@5.0.3)(zod@4.6.7))(hono@5.0.3)(zod@4.6.7)
       '@hono/node-server':
         specifier: ^2.1.0
         version: 2.1.12(hono@5.0.3)
@@ -407,6 +410,13 @@ packages:
     engines: {node: '>=14.21.3'}
     cpu: [x64]
     os: [win32]
+
+  '@bottomstearablesesameremover/api-kit@0.1.0':
+    resolution: {integrity: sha512-tuZv3pLqN06PP+zB+vnqmMI41lwBIF+tBgrr+N9yKP59wUrWx2kyrFbQIUGsvw9WWLVppif29lWxBeszIAiFrg==}
+    peerDependencies:
+      '@hono/zod-openapi': ^1.6.0
+      hono: ^5.0.0
+      zod: ^4.6.0
 
   '@bottomstearablesesameremover/config@0.1.0':
     resolution: {integrity: sha512-Z1MYvbbxQE6E0e4Rtjim4IzGQKD5bweyX31DQhz22d3NsFvf1vFEwP8JC5V3KXqfnPKZ2BAJ2SCmWgOe6bR63w==}
@@ -2202,6 +2212,13 @@ snapshots:
 
   '@biomejs/cli-win32-x64@2.6.11':
     optional: true
+
+  '@bottomstearablesesameremover/api-kit@0.1.0(@hono/zod-openapi@1.6.4(hono@5.0.3)(zod@4.6.7))(hono@5.0.3)(zod@4.6.7)':
+    dependencies:
+      '@hono/zod-openapi': 1.6.4(hono@5.0.3)(zod@4.6.7)
+      '@scalar/hono-api-reference': 0.12.31(hono@5.0.3)
+      hono: 5.0.3
+      zod: 4.6.7
 
   '@bottomstearablesesameremover/config@0.1.0': {}
 

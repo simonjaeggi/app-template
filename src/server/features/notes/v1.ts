@@ -1,3 +1,4 @@
+import { jsonContent } from "@bottomstearablesesameremover/api-kit";
 import { createRoute } from "@hono/zod-openapi";
 import { createRouter } from "../../lib/router.ts";
 import { NoteListSchema } from "./schemas.ts";
@@ -10,7 +11,7 @@ const list = createRoute({
   method: "get",
   path: "/notes",
   summary: "All notes, newest first",
-  responses: { 200: { description: "The notes.", content: { "application/json": { schema: NoteListSchema } } } },
+  responses: { 200: jsonContent(NoteListSchema, "The notes.") },
 });
 
 export const notesV1 = createRouter().openapi(list, async (c) => c.json({ notes: await listNotes(c.var.db) }, 200));

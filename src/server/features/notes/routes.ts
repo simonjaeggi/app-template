@@ -1,26 +1,25 @@
+import { errorResponse, jsonBody, jsonContent } from "@bottomstearablesesameremover/api-kit";
 import { createRoute } from "@hono/zod-openapi";
-import { createRouter, errorResponse } from "../../lib/router.ts";
+import { createRouter } from "../../lib/router.ts";
 import { NoteCreateSchema, NoteIdParams, NoteListSchema, NoteSchema } from "./schemas.ts";
 import { createNote, listNotes, removeNote } from "./service.ts";
 
 // Internal routes (/api/notes), used by this app's own pages. Unversioned: they change together with the pages.
 // Thin on purpose: input is already validated by the schemas, the work happens in service.ts.
 
-const json = <T>(schema: T, description: string) => ({ description, content: { "application/json": { schema } } });
-
 const list = createRoute({
   method: "get",
   path: "/notes",
   summary: "All notes, newest first",
-  responses: { 200: json(NoteListSchema, "The notes.") },
+  responses: { 200: jsonContent(NoteListSchema, "The notes.") },
 });
 
 const create = createRoute({
   method: "post",
   path: "/notes",
   summary: "Add a note",
-  request: { body: { required: true, content: { "application/json": { schema: NoteCreateSchema } } } },
-  responses: { 201: json(NoteSchema, "The new note."), 400: errorResponse("Invalid note.") },
+  request: { body: jsonBody(NoteCreateSchema) },
+  responses: { 201: jsonContent(NoteSchema, "The new note."), 400: errorResponse("Invalid note.") },
 });
 
 const remove = createRoute({

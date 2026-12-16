@@ -22,6 +22,7 @@
     "db:studio": "drizzle-kit studio"
   },
   "dependencies": {
+    "@bottomstearablesesameremover/api-kit": "^0.1.0",
     "@hono/node-server": "^2.1.0",
     "@hono/zod-openapi": "^1.6.4",
     "@scalar/hono-api-reference": "^0.12.0",
