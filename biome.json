@@ -1,0 +1,6 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
+  "extends": ["@bottomstearablesesameremover/config/biome"],
+  "files": { "includes": ["!openapi", "!drizzle/meta", "!**/routeTree.gen.ts"] },
+  "css": { "parser": { "tailwindDirectives": true } }
+}

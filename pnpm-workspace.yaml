@@ -1,0 +1,11 @@
+# Not a monorepo: this file only holds pnpm settings.
+
+# Supply chain: don't install a version published less than a day ago (minutes).
+minimumReleaseAge: 1440
+# Our own packages are exempt, so a fresh platform release can be used right away.
+minimumReleaseAgeExclude:
+  - "@bottomstearablesesameremover/*"
+
+# Install scripts are blocked unless a package is listed here. esbuild (used by drizzle-kit) checks its binary.
+allowBuilds:
+  esbuild: true
