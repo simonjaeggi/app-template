@@ -4,6 +4,15 @@ Starting point for every new app: Vite + React SPA with TanStack Router and Quer
 Drizzle on Postgres, Tailwind 4, Vitest and Biome. How the stack was chosen: `STACK-DECISIONS.md` in
 [simonjaeggi/platform](https://github.com/simonjaeggi/platform).
 
+## New app
+
+On GitHub: **Use this template**, then in the new repo:
+
+- Rename it in `package.json` and `index.html`, and replace this README.
+- Delete `LICENSE`: it's the template's (MIT-0, so copies need no notice). Without a license file the app is all
+  rights reserved; add one only if you mean to open-source it.
+- On Renovate's settings, add the repo to the repositories it may access.
+
 ## Start
 
 ```bash
