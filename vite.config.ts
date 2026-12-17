@@ -44,6 +44,7 @@ export default defineConfig(({ isSsrBuild }) =>
           tailwindcss(),
           theme(),
         ],
+        resolve: { tsconfigPaths: true }, // "@/…" is src/client/… (tsconfig.json), as shadcn expects
         build: { outDir: "dist/client" },
         server: { proxy: { "/api": `http://localhost:${process.env.API_PORT ?? 3000}` } },
       },

@@ -41,6 +41,7 @@ src/server/
 src/client/
   routes/                    TanStack Router file routes (routeTree.gen.ts is generated, committed)
   features/<feature>/        pages, components, query hooks
+  components/ui/             shadcn components (`pnpm dlx shadcn@latest add <name>`), ours to edit
   lib/api.ts                 typed client, from the server's route definitions
 drizzle/                     migrations (generated, committed)
 openapi/v1.json              the public spec (generated, committed, checked in CI)
@@ -60,7 +61,7 @@ test/                        Vitest; each test gets a fresh in-memory database
 - Only `/api/v1` is a public contract. Breaking it needs `/api/v2`; CI's oasdiff check fails otherwise.
 - Errors always answer `{ error, issues? }`; `error` is written for people.
 - Migrations run on deploy (`build:vercel`), never on a request. Never edit an applied migration.
-- Colours only as tokens (`bg-bg`, `text-ink`, `border-line`, …), never hex in components.
+- Colours only as tokens (`bg-background`, `text-muted-foreground`, `border-border`, `bg-field`, …), never hex.
 
 ## Scripts
 
@@ -84,4 +85,4 @@ new version.
 
 ## Not here yet
 
-Sign-in (`@bottomstearablesesameremover/auth`) and the shared components (`ui`) come with the next platform packages.
+Sign-in (`@bottomstearablesesameremover/auth`) comes with the next platform package.

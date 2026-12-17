@@ -1,5 +1,8 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { type FormEvent, useState } from "react";
+import { Button } from "@/components/ui/button.tsx";
+import { Input } from "@/components/ui/input.tsx";
+import { Textarea } from "@/components/ui/textarea.tsx";
 import { notesQuery, useCreateNote, useRemoveNote } from "./queries.ts";
 
 export function NotesPage() {
@@ -25,46 +28,35 @@ export function NotesPage() {
   return (
     <main className="space-y-8">
       <form onSubmit={submit} className="space-y-3">
-        <input
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-          placeholder="Title"
-          aria-label="Title"
-          className="w-full rounded-md border border-line bg-field px-3 py-2 outline-none focus:border-ink"
-        />
-        <textarea
+        <Input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title" aria-label="Title" />
+        <Textarea
           value={body}
           onChange={(e) => setBody(e.target.value)}
           placeholder="Note (optional)"
           aria-label="Note"
           rows={3}
-          className="w-full rounded-md border border-line bg-field px-3 py-2 outline-none focus:border-ink"
         />
         <div className="flex items-center gap-3">
-          <button
-            type="submit"
-            disabled={create.isPending}
-            className="rounded-md bg-ink px-4 py-2 font-medium text-bg disabled:opacity-50"
-          >
+          <Button type="submit" disabled={create.isPending}>
             Add note
-          </button>
-          {create.error && <p className="text-red text-sm">{create.error.message}</p>}
+          </Button>
+          {create.error && <p className="text-destructive text-sm">{create.error.message}</p>}
         </div>
       </form>
 
       {notes.length === 0 ? (
-        <p className="text-muted">No notes yet.</p>
+        <p className="text-muted-foreground">No notes yet.</p>
       ) : (
-        <ul className="divide-y divide-line">
+        <ul className="divide-y divide-border">
           {notes.map((n) => (
             <li key={n.id} className="flex items-start justify-between gap-4 py-3">
               <div>
                 <p className="font-medium">{n.title}</p>
-                {n.body && <p className="whitespace-pre-wrap text-muted text-sm">{n.body}</p>}
+                {n.body && <p className="whitespace-pre-wrap text-muted-foreground text-sm">{n.body}</p>}
               </div>
-              <button type="button" onClick={() => remove.mutate(n.id)} className="text-muted text-sm hover:text-red">
+              <Button variant="ghost" size="sm" onClick={() => remove.mutate(n.id)}>
                 Remove
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

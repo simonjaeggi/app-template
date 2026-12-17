@@ -17,7 +17,11 @@ Read README.md first: layout, how to add a feature, scripts.
   `softDelete()`, all from `@bottomstearablesesameremover/db`. Per-user data: `ownRows()` + `withUser()` from there too.
 - **Client.** Data through TanStack Query with the typed `api` client (`src/client/lib/api.ts`); no raw `fetch` to our
   own API. Pages are TanStack Router file routes in `src/client/routes/`.
-- **Styling.** Tailwind with the token classes from `@bottomstearablesesameremover/tokens` (`bg-bg`, `text-ink`,
-  `text-muted`, `border-line`, `bg-field`, `text-red`, `bg-purple`, …); no hex colours. Colours change in Design, not here.
+- **Styling.** Tailwind with the colours from `@bottomstearablesesameremover/tokens`: shadcn's names (`bg-background`,
+  `text-foreground`, `text-muted-foreground`, `border-border`, `bg-primary`, `text-destructive`) or the palette's
+  (`bg-field`, `text-red`, `bg-purple`, …); never hex, and no `text-muted` for grey text (it's shadcn's muted
+  background). Colours, fonts and radii change in Design or tokens, not here.
+- **Components.** shadcn, copied into `src/client/components/ui/` with `pnpm dlx shadcn@latest add <name>` and edited
+  freely there. Use them before writing a control by hand.
 - **Imports** keep their `.ts`/`.tsx` extension (Node runs the server's TypeScript directly).
 - Before pushing: `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` must pass (CI runs the same).

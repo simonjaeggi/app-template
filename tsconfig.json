@@ -1,7 +1,10 @@
 {
   "extends": "@bottomstearablesesameremover/config/tsconfig.vite.json",
   "compilerOptions": {
-    "types": ["vite/client", "node"]
+    "types": ["vite/client", "node"],
+    "paths": {
+      "@/*": ["./src/client/*"]
+    }
   },
   "include": ["src/client"]
 }

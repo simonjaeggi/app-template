@@ -1,9 +1,13 @@
 @import "tailwindcss";
-/* Colours: the palettes from Design (light and dark) and their Tailwind classes. Use bg-bg, text-ink, text-muted,
-   border-line, bg-field, text-red, … never hex. index.html's theme script picks the palette and mode. */
+@import "tw-animate-css";
+/* Colours, fonts and radii from @bottomstearablesesameremover/tokens: Design's palettes (light and dark), their
+   Tailwind classes and shadcn/ui's names for them. Use bg-background, text-foreground, text-muted-foreground,
+   border-border, bg-primary, text-destructive, … or the palette's own (bg-field, text-red, bg-purple, …); never hex.
+   index.html's theme script picks the palette and mode. */
 @import "@bottomstearablesesameremover/tokens/palettes.css";
 @import "@bottomstearablesesameremover/tokens/tailwind.css";
+@import "@bottomstearablesesameremover/tokens/shadcn.css";
 
 body {
-  @apply bg-bg text-ink antialiased;
+  @apply bg-background text-foreground antialiased;
 }
