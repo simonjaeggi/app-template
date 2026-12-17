@@ -39,6 +39,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
     "@bottomstearablesesameremover/config": "^0.1.0",
+    "@bottomstearablesesameremover/tokens": "^0.1.0",
     "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/router-plugin": "^1.170.1",

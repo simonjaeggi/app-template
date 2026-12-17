@@ -17,7 +17,7 @@ Read README.md first: layout, how to add a feature, scripts.
   `softDelete()`, all from `@bottomstearablesesameremover/db`. Per-user data: `ownRows()` + `withUser()` from there too.
 - **Client.** Data through TanStack Query with the typed `api` client (`src/client/lib/api.ts`); no raw `fetch` to our
   own API. Pages are TanStack Router file routes in `src/client/routes/`.
-- **Styling.** Tailwind with the token classes (`bg-bg`, `text-ink`, `text-muted`, `border-line`, `bg-field`, `text-red`);
-  no hex colours in components.
+- **Styling.** Tailwind with the token classes from `@bottomstearablesesameremover/tokens` (`bg-bg`, `text-ink`,
+  `text-muted`, `border-line`, `bg-field`, `text-red`, `bg-purple`, …); no hex colours. Colours change in Design, not here.
 - **Imports** keep their `.ts`/`.tsx` extension (Node runs the server's TypeScript directly).
 - Before pushing: `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` must pass (CI runs the same).

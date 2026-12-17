@@ -84,5 +84,4 @@ new version.
 
 ## Not here yet
 
-Sign-in (`@bottomstearablesesameremover/auth`), the shared components (`ui`) and Design's tokens (`tokens`) come with
-the next platform packages. Until then the tokens in `src/client/styles.css` are neutral placeholders.
+Sign-in (`@bottomstearablesesameremover/auth`) and the shared components (`ui`) come with the next platform packages.

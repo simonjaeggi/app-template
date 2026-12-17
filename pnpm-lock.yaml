@@ -231,6 +231,9 @@ importers:
       '@bottomstearablesesameremover/config':
         specifier: ^0.1.0
         version: 0.1.0
+      '@bottomstearablesesameremover/tokens':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@electric-sql/pglite':
         specifier: ^0.6.3
         version: 0.6.3
@@ -435,6 +438,9 @@ packages:
         optional: true
       pg:
         optional: true
+
+  '@bottomstearablesesameremover/tokens@0.1.0':
+    resolution: {integrity: sha512-S7hyX0eJnkdLh0ZLYHYn2ikVRYjuKlNWOW1EJ+QQjOToHqhAhQyxxrNgd1d786nZfK5uTTyi1g5FcABZZhSt6g==}
 
   '@drizzle-team/brocli@0.10.2':
     resolution: {integrity: sha512-z33Il7l5dKjUgGULTqBsQBQwckHh5AbIuxhdsIxDDiZAzBOrZO6q9ogcWC65kU382AfynTfgNumVcNIjuIua6w==}
@@ -2344,6 +2350,8 @@ snapshots:
     transitivePeerDependencies:
       - '@aws-sdk/credential-provider-web-identity'
       - ws
+
+  '@bottomstearablesesameremover/tokens@0.1.0': {}
 
   '@drizzle-team/brocli@0.10.2': {}
 

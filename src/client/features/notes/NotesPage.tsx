@@ -44,7 +44,7 @@ export function NotesPage() {
           <button
             type="submit"
             disabled={create.isPending}
-            className="rounded-md bg-ink px-4 py-2 font-medium text-on-ink disabled:opacity-50"
+            className="rounded-md bg-ink px-4 py-2 font-medium text-bg disabled:opacity-50"
           >
             Add note
           </button>

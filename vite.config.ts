@@ -1,7 +1,17 @@
+import { themeScript } from "@bottomstearablesesameremover/tokens";
 import tailwindcss from "@tailwindcss/vite";
 import { tanstackRouter } from "@tanstack/router-plugin/vite";
 import react from "@vitejs/plugin-react";
-import { defineConfig } from "vite";
+import { defineConfig, type Plugin } from "vite";
+import pkg from "./package.json" with { type: "json" };
+
+/** Puts the saved palette and light/dark mode on <html> before the first paint (choice kept in this browser). */
+const theme = (): Plugin => ({
+  name: "theme-script",
+  transformIndexHtml: () => [
+    { tag: "script", children: themeScript({ storageKey: `${pkg.name}-theme` }), injectTo: "head-prepend" },
+  ],
+});
 
 // Two builds from one config:
 // - `vite build`: the pages → dist/client (static files).
@@ -32,6 +42,7 @@ export default defineConfig(({ isSsrBuild }) =>
           }),
           react(),
           tailwindcss(),
+          theme(),
         ],
         build: { outDir: "dist/client" },
         server: { proxy: { "/api": `http://localhost:${process.env.API_PORT ?? 3000}` } },
