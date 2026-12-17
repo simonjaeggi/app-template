@@ -30,7 +30,7 @@ src/server/
   app.ts                     the Hono app: /api (internal) and /api/v1 (public) routers, spec, docs
   env.ts                     environment variables, checked at startup
   main.ts                    Node server (dev, `pnpm start`, Docker); vercel.ts: the Vercel Function
-  db/schema.ts, db/client.ts Drizzle schema; database connection (pg, or PGlite in development and tests)
+  db/schema.ts, db/client.ts Drizzle schema; database connection (the db package: pg, or PGlite in development and tests)
   lib/router.ts              createRouter() for this app (api-kit's, with AppEnv)
   features/<feature>/
     schemas.ts               zod schemas for request and response: the contract

@@ -13,7 +13,8 @@ Read README.md first: layout, how to add a feature, scripts.
   `error` is a sentence people read. Route helpers (`jsonBody`, `jsonContent`, `idParams`, `line`, `day`, `rateLimit`, …)
   come from api-kit too: use them before writing your own.
 - **Database.** Change `src/server/db/schema.ts`, then `pnpm db:generate`; commit the migration. Never edit an applied one.
-  Removable content gets `deletedAt` (soft delete).
+  Removable content gets `deletedAt: softDeleteColumn()` (soft delete): read with `notDeleted()`, remove with
+  `softDelete()`, all from `@bottomstearablesesameremover/db`. Per-user data: `ownRows()` + `withUser()` from there too.
 - **Client.** Data through TanStack Query with the typed `api` client (`src/client/lib/api.ts`); no raw `fetch` to our
   own API. Pages are TanStack Router file routes in `src/client/routes/`.
 - **Styling.** Tailwind with the token classes (`bg-bg`, `text-ink`, `text-muted`, `border-line`, `bg-field`, `text-red`);
