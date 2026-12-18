@@ -244,8 +244,8 @@ importers:
         specifier: ^2.6.11
         version: 2.6.11
       '@bottomstearablesesameremover/config':
-        specifier: ^0.1.0
-        version: 0.1.0
+        specifier: ^0.1.1
+        version: 0.1.1
       '@bottomstearablesesameremover/tokens':
         specifier: ^0.2.0
         version: 0.2.0
@@ -526,8 +526,8 @@ packages:
       hono: ^5.0.0
       zod: ^4.6.0
 
-  '@bottomstearablesesameremover/config@0.1.0':
-    resolution: {integrity: sha512-Z1MYvbbxQE6E0e4Rtjim4IzGQKD5bweyX31DQhz22d3NsFvf1vFEwP8JC5V3KXqfnPKZ2BAJ2SCmWgOe6bR63w==}
+  '@bottomstearablesesameremover/config@0.1.1':
+    resolution: {integrity: sha512-p95L7IQbL0UCNqubZ+9s1juSU+9qOv2hcSSI31mhqC1xuurJcx/hJN3HAffa2QytzcuFrnyhrJ9j2YxP44vtTg==}
 
   '@bottomstearablesesameremover/db@0.1.0':
     resolution: {integrity: sha512-mK88uwkEr7CtGhT1Kl2onpQGUPrIcm5WoswLTznpjVlbnc3eW/Y2XbDvObPbUHQGvqZbEn4HS9oU2NeGZe0iCw==}
@@ -3389,7 +3389,7 @@ snapshots:
       hono: 5.0.3
       zod: 4.6.7
 
-  '@bottomstearablesesameremover/config@0.1.0': {}
+  '@bottomstearablesesameremover/config@0.1.1': {}
 
   '@bottomstearablesesameremover/db@0.1.0(@electric-sql/pglite@0.6.3)(drizzle-orm@0.45.4(@electric-sql/pglite@0.6.3)(@types/pg@8.23.1)(kysely@0.29.9)(pg@8.23.1))(pg@8.23.1)':
     dependencies:

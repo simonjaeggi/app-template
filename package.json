@@ -43,7 +43,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
-    "@bottomstearablesesameremover/config": "^0.1.0",
+    "@bottomstearablesesameremover/config": "^0.1.1",
     "@bottomstearablesesameremover/tokens": "^0.2.0",
     "@electric-sql/pglite": "^0.6.3",
     "@tailwindcss/vite": "^4.3.5",
