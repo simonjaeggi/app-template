@@ -14,7 +14,13 @@ Read README.md first: layout, how to add a feature, scripts.
   come from api-kit too: use them before writing your own.
 - **Database.** Change `src/server/db/schema.ts`, then `pnpm db:generate`; commit the migration. Never edit an applied one.
   Removable content gets `deletedAt: softDeleteColumn()` (soft delete): read with `notDeleted()`, remove with
-  `softDelete()`, all from `@bottomstearablesesameremover/db`. Per-user data: `ownRows()` + `withUser()` from there too.
+  `softDelete()`, all from `@bottomstearablesesameremover/db`.
+- **Per-user data.** A table people own gets `userId` and `ownRows(t.userId)`; every query on it runs inside
+  `asUser(db, userId, tx => …)` (`db/client.ts`) and also filters by `userId`. New such tables need a migration with
+  `rlsRoleSql("app_rls", [...])`. Never query them outside `asUser()`.
+- **Sign-in.** Internal routes are signed-in only by default (`app.ts`); handlers get the user with
+  `signedIn(c.var.user)`. Public v1 routes get `c.var.caller` (from the bearer token) and declare
+  `security: [{ bearer: [] }]` and a 401. Don't add open routes without a reason in `app.ts`'s `OPEN`.
 - **Client.** Data through TanStack Query with the typed `api` client (`src/client/lib/api.ts`); no raw `fetch` to our
   own API. Pages are TanStack Router file routes in `src/client/routes/`.
 - **Styling.** Tailwind with the colours from `@bottomstearablesesameremover/tokens`: shadcn's names (`bg-background`,

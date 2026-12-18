@@ -3,7 +3,7 @@
   "info": {
     "title": "App API",
     "version": "1.0.0",
-    "description": "The public API. Errors always use the `Error` schema."
+    "description": "The public API. Send a ZITADEL access token meant for this app: `Authorization: Bearer <token>`. Errors always use the `Error` schema."
   },
   "servers": [
     {
@@ -11,6 +11,13 @@
     }
   ],
   "components": {
+    "securitySchemes": {
+      "bearer": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "A ZITADEL access token whose audience includes this app's project."
+      }
+    },
     "schemas": {
       "NoteList": {
         "type": "object",
@@ -50,6 +57,46 @@
           "body",
           "createdAt"
         ]
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Give the note a title."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "path": {
+                  "type": "array",
+                  "items": {
+                    "anyOf": [
+                      {
+                        "type": "string"
+                      },
+                      {
+                        "type": "number"
+                      }
+                    ]
+                  }
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "path",
+                "message"
+              ]
+            }
+          }
+        },
+        "required": [
+          "error"
+        ]
       }
     },
     "parameters": {}
@@ -57,14 +104,29 @@
   "paths": {
     "/notes": {
       "get": {
-        "summary": "All notes, newest first",
+        "summary": "Your notes, newest first",
+        "security": [
+          {
+            "bearer": []
+          }
+        ],
         "responses": {
           "200": {
-            "description": "The notes.",
+            "description": "The notes of the token's owner (none if they never signed in here).",
             "content": {
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/NoteList"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing, invalid or inactive token, or one not meant for this API.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
                 }
               }
             }

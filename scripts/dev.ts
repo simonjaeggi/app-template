@@ -4,7 +4,8 @@
 import { type ChildProcess, spawn } from "node:child_process";
 
 const apiPort = process.env.API_PORT ?? "3000";
-const env = { ...process.env, API_PORT: apiPort };
+// Sign-in redirects and cookies belong to the address the browser uses: Vite's, which proxies /api to the API.
+const env = { BETTER_AUTH_URL: "http://localhost:5173", ...process.env, API_PORT: apiPort };
 
 const run = (args: string[], extra: Record<string, string> = {}): ChildProcess =>
   spawn(process.execPath, args, { stdio: "inherit", env: { ...env, ...extra } });

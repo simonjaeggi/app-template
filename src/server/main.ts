@@ -1,3 +1,4 @@
+import { createAuth } from "@bottomstearablesesameremover/auth";
 import { serve } from "@hono/node-server";
 import { serveStatic } from "@hono/node-server/serve-static";
 import { createApp } from "./app.ts";
@@ -8,7 +9,8 @@ import { readEnv } from "./env.ts";
 // (API and the built pages, e.g. in Docker or on any host). On Vercel, vercel.ts is used instead.
 
 const env = readEnv();
-const app = createApp(await openDb(env));
+const db = await openDb(env);
+const app = createApp({ db, auth: createAuth({ db }) });
 
 if (env.NODE_ENV === "production") {
   const index = serveStatic({ path: "./dist/client/index.html" });
