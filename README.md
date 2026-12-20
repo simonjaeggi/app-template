@@ -96,8 +96,9 @@ test/                        Vitest; each test gets a fresh in-memory database
 
 ## Deploying
 
-**Vercel:** import the repo; `vercel.json` sets the build. Add Neon from the Marketplace for `DATABASE_URL` (each
-preview gets its own database branch, so migrations on previews never touch production).
+**Vercel:** import the repo; `vercel.json` sets the build. Add Neon from the Marketplace for `DATABASE_URL`.
+Only `main` deploys: Neon's variables also reach previews, whose build would migrate the live database. To get previews,
+give them a database of their own first, then change `git.deploymentEnabled`.
 
 **Anywhere else:** `pnpm build && pnpm start` with `DATABASE_URL`, the sign-in settings and `PORT`; run
 `pnpm db:migrate` before starting a new version.
