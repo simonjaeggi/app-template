@@ -10,6 +10,9 @@ import type { AppEnv } from "./lib/router.ts";
 // contract under /api/v1 (bearer token, apart from its spec and docs). A new feature adds one `.route()` line to each
 // router it has routes in, and is protected without further code.
 
+/** v1 paths without a token: the spec and the docs. */
+const V1_OPEN = new Set(["/api/v1/openapi.json", "/api/v1/docs"]);
+
 /**
  * The public v1 contract: CORS for other apps, the spec at /api/v1/openapi.json, docs at /api/v1/docs. Built once at
  * load, so its spec can be exported without a database (scripts/export-openapi.ts).
@@ -27,13 +30,13 @@ publicApi.router.openAPIRegistry.registerComponent("securitySchemes", "bearer", 
   scheme: "bearer",
   description: "A ZITADEL access token whose audience includes this app's project.",
 });
+// Behind the router's CORS, so a preflight needs no token and the caller's page can read a refusal.
+publicApi.router.use("/*", (c, next) => (V1_OPEN.has(c.req.path) ? next() : c.var.checkToken(c, next)));
 export const v1 = publicApi.router.route("/", notesV1);
 export const v1Spec = publicApi.spec;
 
 /** Internal paths anyone may call: who's signed in, and Better Auth's sign-in endpoints. */
 const OPEN = (path: string) => path === "/api/session" || path.startsWith("/api/auth/");
-/** v1 paths without a token: the spec and the docs. */
-const V1_OPEN = new Set(["/api/v1/openapi.json", "/api/v1/docs"]);
 
 export interface AppOptions {
   db: Db;
@@ -44,15 +47,15 @@ export interface AppOptions {
 
 export function createApp({ db, auth, env = process.env }: AppOptions) {
   const signedInOnly = requireUser<AppEnv>();
-  const tokenOnly = bearer<AppEnv>({ db, env, audience: env.API_AUDIENCE });
+  const checkToken = bearer<AppEnv>({ db, env, audience: env.API_AUDIENCE });
   // createApp: request ids, secure headers, a JSON 404 for unknown /api paths and a JSON 500 for errors.
   return createApiApp<AppEnv>()
     .use(async (c, next) => {
       c.set("db", db);
+      c.set("checkToken", checkToken);
       await next();
     })
     .route("/api/auth", authRoutes(auth))
-    .use("/api/v1/*", (c, next) => (V1_OPEN.has(c.req.path) ? next() : tokenOnly(c, next)))
     .route("/api/v1", v1)
     .use("/api/*", session(auth))
     .use("/api/*", (c, next) => (OPEN(c.req.path) ? next() : signedInOnly(c, next)))

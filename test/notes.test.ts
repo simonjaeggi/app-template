@@ -166,6 +166,24 @@ describe("public v1", () => {
     expect(await res.json()).toEqual({ notes: [] });
   });
 
+  it("lets pages of other origins ask, and read a refusal", async () => {
+    fakeProvider({});
+    const headers = { origin: "https://other.example" };
+    const refused = await app.request("/api/v1/notes", { headers });
+    expect(refused.status).toBe(401);
+    expect(refused.headers.get("access-control-allow-origin")).toBe("*");
+    const preflight = await app.request("/api/v1/notes", {
+      method: "OPTIONS",
+      headers: {
+        ...headers,
+        "access-control-request-method": "GET",
+        "access-control-request-headers": "authorization",
+      },
+    });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get("access-control-allow-headers")?.toLowerCase()).toContain("authorization");
+  });
+
   it("serves its spec and docs without a token", async () => {
     const spec = (await (await app.request("http://localhost/api/v1/openapi.json")).json()) as {
       paths: object;
